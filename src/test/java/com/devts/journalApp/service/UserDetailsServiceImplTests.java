@@ -15,7 +15,10 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 
 import java.lang.annotation.Annotation;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 
 import static org.mockito.Mockito.*;
 
@@ -35,5 +38,31 @@ public class UserDetailsServiceImplTests {
         when(userRepository.findUserByUsername(ArgumentMatchers.anyString())).thenReturn(User.builder().username("Ram").password("234qwrfwqf!").roles(List.of("USER")).build());
         UserDetails user = userDetailsServiceImpl.loadUserByUsername("Ram");
         Assertions.assertNotNull(user);
+    }
+
+    @Test
+    public void duplicateRemoveHashmap()
+    {
+        HashMap<Integer,String> map = new HashMap<>();
+        HashMap<Integer,String> newMap = new HashMap<>();
+
+        map.put(2,"two");
+        map.put(2,"two");
+        map.put(1,"one");
+
+        HashSet<String> set = new HashSet<>();
+
+
+        for(Map.Entry<Integer,String> entry: map.entrySet()) {
+
+            if(set.add(entry.getValue())) {
+                newMap.put(entry.getKey(), entry.getValue());
+            }
+        }
+
+        for(Map.Entry<Integer,String> newEntry: newMap.entrySet())
+        {
+            System.out.println(newEntry.getKey()+" , "+newEntry.getValue());
+        }
     }
 }
